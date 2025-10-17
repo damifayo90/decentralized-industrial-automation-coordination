@@ -1,0 +1,10 @@
+;; Automation System Coordinator
+(define-constant CONTRACT-OWNER tx-sender)
+(define-data-var next-system-id uint u1)
+(define-map automation-systems uint { name: (string-ascii 64), operator: principal, efficiency: uint })
+(define-public (register-system (name (string-ascii 64)))
+  (let ((id (var-get next-system-id)))
+    (var-set next-system-id (+ id u1))
+    (map-set automation-systems id { name: name, operator: tx-sender, efficiency: u85 })
+    (ok id)))
+(define-read-only (get-system (id uint)) (map-get? automation-systems id))
