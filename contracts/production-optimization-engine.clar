@@ -1,0 +1,10 @@
+;; Production Optimization Engine
+(define-constant CONTRACT-OWNER tx-sender)
+(define-data-var next-id uint u1)
+(define-map production-metrics uint { line-id: uint, efficiency: uint, output-rate: uint })
+(define-public (record-metrics (line-id uint) (efficiency uint))
+  (let ((id (var-get next-id)))
+    (var-set next-id (+ id u1))
+    (map-set production-metrics id { line-id: line-id, efficiency: efficiency, output-rate: u150 })
+    (ok id)))
+(define-read-only (get-metrics (id uint)) (map-get? production-metrics id))
